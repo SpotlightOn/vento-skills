@@ -17,7 +17,7 @@ the actual engine.
 ## Installation
 
 ```bash
-npx skills add joeda1/vento-skills
+npx skills add SpotlightOn/vento-skills
 ```
 
 Then load the skill matching your task, or let your agent discover it via the
