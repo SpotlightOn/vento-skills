@@ -147,10 +147,11 @@ the layout target file for optional slots):
 {{ default header }}                            ← block
 <h1>No header defined</h1>
 {{ /default }}
+{{ header }}                                    ← default only assigns
 ```
 
-`default` only assigns the variable — print it afterwards (`{{ header }}`) when
-the layout should output the slot or fallback.
+`default` only assigns the variable — without printing it, the slot and the
+fallback never reach the page.
 
 ### function (replaces macros)
 
