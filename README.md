@@ -10,7 +10,7 @@ the actual engine.
 
 ## Available skills
 
-- `vento` — General Vento.js development: full syntax reference, Twig→Vento translation table, tags (`for`, `set`, `include`, `layout`/`slot`, `function`, `import`/`export`, `echo`, `js`), pipes and filters, engine configuration. Bundles `scripts/check-templates.js`, a static linter that catches Twig syntax and structural errors in `.vto` files (optionally compiles them with the real engine)
+- `vento` — General Vento.js development: syntax reference, Twig→Vento translation, tags/pipes/filters, engine configuration, Node/TS integration pattern (`env.run`/`includes`/data flow), and anti-patterns (no custom loaders/wrappers/TS-side template pre-mapping). Bundles `scripts/check-templates.js`, a static linter that catches Twig syntax and structural errors in `.vto` files (optionally compiles them with the real engine)
 - `vento-debugging` — Diagnose rendering problems and cryptic errors, silent undefined variables, path resolution issues, cache staleness; includes debugging techniques
 - `vento-migrations` — Upgrade between Vento versions: v1→v2 breaking changes (async API, plugin signatures, path renames) and adopting 2.x features
 
