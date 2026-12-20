@@ -6,6 +6,10 @@ All notable changes to these skills are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README badges for version, license and tested VentoJS version.
+
 ### Changed
 
 - Skill metadata now includes `tested_ventojs` (2.4.0-2.4.2).
