@@ -149,6 +149,9 @@ the layout target file for optional slots):
 {{ /default }}
 ```
 
+`default` only assigns the variable — print it afterwards (`{{ header }}`) when
+the layout should output the slot or fallback.
+
 ### function (replaces macros)
 
 Functions close over template scope and can be async:
