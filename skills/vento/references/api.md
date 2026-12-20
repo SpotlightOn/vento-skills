@@ -13,6 +13,8 @@ import vento from "https://cdn.jsdelivr.net/gh/ventojs/vento@2.4.0/mod.ts"; // D
 import vento from "https://cdn.jsdelivr.net/npm/ventojs@2.4.0/web.js";      // browser
 ```
 
+The CDN examples pin 2.4.0 — use the version your project actually runs.
+
 ## Options
 
 ```js
