@@ -3,6 +3,7 @@ name: vento-migrations
 description: Use when upgrading VentoJS (the .vto template engine) between versions — especially v1.x → v2.x (async-only API, src→core rename, plugin signature change, runStringSync/useWith removal), or when adopting newer 2.x features (strict mode, default tag, slots, empty filter, destructuring set). Also use when custom plugins/tags break after an upgrade.
 metadata:
   version: "0.8.0"
+  tested_ventojs: "2.4.0-2.4.2"
 ---
 
 # Migrating VentoJS

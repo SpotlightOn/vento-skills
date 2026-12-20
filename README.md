@@ -1,5 +1,9 @@
 # Vento Skills
 
+[![version](https://img.shields.io/github/v/tag/SpotlightOn/vento-skills?label=version)](https://github.com/SpotlightOn/vento-skills/tags)
+[![license](https://img.shields.io/github/license/SpotlightOn/vento-skills?label=license)](LICENSE)
+![ventojs](https://img.shields.io/badge/ventojs-2.4.x-ffc107)
+
 Agent skills for [Vento.js](https://vento.js.org) template engine (`.vto` files).
 
 Vento looks like Twig/Jinja/Nunjucks but differs in critical ways: only `{{ }}`

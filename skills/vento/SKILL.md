@@ -3,6 +3,7 @@ name: vento
 description: Use when writing, editing, or reviewing VentoJS templates (.vto files), or integrating/configuring the Vento engine in JS/TS/Node/Deno code. Covers syntax, template data flow, env.run/includes, and common integration anti-patterns. Vento looks like Twig/Jinja/Nunjucks but differs critically — only {{ }} delimiters exist ({% %} does NOT work), no macro tag (use function/import/export), no `with` on include/layout, pipes use |>, and autoescaping is OFF by default.
 metadata:
   version: "0.8.0"
+  tested_ventojs: "2.4.0-2.4.2"
 ---
 
 # Vento (.vto templates)
