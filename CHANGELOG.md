@@ -6,6 +6,10 @@ All notable changes to these skills are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Skill metadata now includes `tested_ventojs` (2.4.0-2.4.2).
+
 ## [0.8.0] - 2026-12-20
 
 First versioned release.
