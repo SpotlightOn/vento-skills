@@ -1,6 +1,8 @@
 ---
 name: vento-debugging
 description: Use when a .vto template renders wrong output, throws cryptic errors ("missing ) after argument list", "Missing closing tag", "is not a function", "Invalid regular expression"), prints tags literally ({% %} or {{ }} in the page), includes fail with ENOENT, renders don't change after edits, or variables are unexpectedly empty/undefined in VentoJS. Diagnoses root causes (usually Twig syntax leaking into Vento) and shows how to debug Vento templates.
+metadata:
+  version: "0.8.0"
 ---
 
 # Debugging Vento templates
