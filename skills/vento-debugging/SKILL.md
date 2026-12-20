@@ -1,6 +1,8 @@
 ---
 name: vento-debugging
-description: Use when a .vto template renders wrong output, throws cryptic errors ("missing ) after argument list", "Missing closing tag", "is not a function"), prints tags literally ({% %} or {{ }} in the page), includes fail with ENOENT, or variables are unexpectedly empty/undefined in VentoJS. Diagnoses root causes (usually Twig syntax leaking into Vento) and shows how to debug Vento templates.
+description: Use when a .vto template renders wrong output, throws cryptic errors ("missing ) after argument list", "Missing closing tag", "is not a function", "Invalid regular expression"), prints tags literally ({% %} or {{ }} in the page), includes fail with ENOENT, renders don't change after edits, or variables are unexpectedly empty/undefined in VentoJS. Diagnoses root causes (usually Twig syntax leaking into Vento) and shows how to debug Vento templates.
+metadata:
+  version: "0.8.0"
 ---
 
 # Debugging Vento templates
@@ -40,20 +42,9 @@ optional (auto-closes at end of file).
 
 ### `Invalid regular expression: missing /`
 
-Two known causes:
-1. A stray closing tag without an opener, e.g. `{{ /for }}` outside a loop
-   (often left over after deleting a block).
-2. A `{{ default … }}` tag **inside a `{{ layout }}` block** of the calling
-   template — this fails at compile time (verified). Put `default` in the
-   layout target file instead, where it works as documented:
-   ```vto
-   {{# base.vto — OK #}}
-   {{ default header }}
-   <h1>Fallback header</h1>
-   {{ /default }}
-   ```
-   Tags that DO work inside a layout block: `if`, `set`, `for`, `include`,
-   `slot`.
+A stray closing tag without an opener compiles to a bare `/` expression, e.g.
+`{{ /for }}` outside a loop (often left over after deleting a block). Remove it
+or restore the opening tag.
 
 ### `__slots is not defined`
 
@@ -114,7 +105,7 @@ Print engine errors readably instead of raw stack traces:
 
 ```js
 import vento from "ventojs";
-import { printError } from "ventojs/core/errors.ts";
+import { printError } from "ventojs/core/errors.js";
 
 try {
   await env.run("page.vto");
@@ -131,6 +122,32 @@ const env = vento();
 console.log((await env.runString("{{ if x }}yes{{ /if }}", { x: true })).content);
 // runString has no filesystem context: keep the test self-contained or use files
 ```
+
+### ENOENT / wrong path when rendering absolute template paths
+
+With the default FileLoader, non-relative paths are joined under `includes`.
+If you call `env.run("/abs/path/page.vto", data)` but `includes` is
+`"./templates"`, Vento looks for `./templates/abs/path/page.vto`. Fix by setting
+`includes: "/"` for arbitrary absolute paths, or set `includes` to the templates
+root and pass paths relative to it. Keep includes/imports inside templates
+relative (`./partial.vto`) when possible.
+
+## Integration anti-patterns
+
+If template rendering code is growing complex, check for these smells before
+debugging further:
+
+- **Custom FileLoader/path patch** to make normal filesystem rendering work —
+  usually `includes` is misconfigured. Use `env.run(file, data)`.
+- **`readFile` + `runString`** for normal `.vto` files — loses normal file
+  loading semantics; prefer `env.run`.
+- **Large TS data-mapping layer** building template-only derived/display fields
+  — move presentation shaping into `.vto` with `{{ set }}`, `{{ for }}`, and JS
+  expressions.
+- **Wrapper stack** (`renderVentoFile/loadTemplates/resolveTemplate/...`) —
+  collapse to env creation + `env.run` unless there is a real cross-cutting need.
+- **Helper named `escape` passed as data** — conflicts with Vento's built-in
+  `escape` filter / autoescaping. Use `|> escape` / `|> safe`.
 
 Checklist when migrating a template from Twig/Jinja/Nunjucks:
 1. No `{%` / `%}` anywhere; closings are `{{ /tag }}`.

@@ -1,6 +1,8 @@
 ---
 name: vento-migrations
 description: Use when upgrading VentoJS (the .vto template engine) between versions — especially v1.x → v2.x (async-only API, src→core rename, plugin signature change, runStringSync/useWith removal), or when adopting newer 2.x features (strict mode, default tag, slots, empty filter, destructuring set). Also use when custom plugins/tags break after an upgrade.
+metadata:
+  version: "0.8.0"
 ---
 
 # Migrating VentoJS
@@ -8,14 +10,14 @@ description: Use when upgrading VentoJS (the .vto template engine) between versi
 Vento changelog: https://github.com/ventojs/vento/blob/main/CHANGELOG.md
 Docs: https://vento.js.org · npm package: `ventojs`
 
-## Step 0: identify the current version
+## Step 0: Identify the current version
 
 ```sh
 npm ls ventojs                 # Node
 ```
 or check the pinned URL for Deno installs
 (`https://cdn.jsdelivr.net/gh/ventojs/vento@X.Y.Z/mod.ts`) and the import map /
-`deno.json`. Latest release as of mid-2026 is the 2.x line (2.4.0).
+`deno.json`. The changelog lists the current 2.x release.
 
 ## v1.x → v2.0 breaking changes
 
@@ -29,7 +31,7 @@ build step.
 | `ventojs/src/…`             | `ventojs/core/…`          |
 | loaders inside `src/`       | top-level `loaders/`      |
 | `bare.ts`                   | removed                   |
-| error formatting ad hoc     | `core/errors.ts` (`printError`) |
+| error formatting ad hoc     | `core/errors.js` (`printError`) |
 
 Grep imports for `/src/` and rewrite to `/core/`; move loader imports to
 `/loaders/`.
@@ -75,7 +77,7 @@ when missing:
 Register all built-in tags with one call instead of listing them:
 
 ```js
-import mod from "vento/plugins/mod.ts";   // or "ventojs/plugins/mod.ts"
+import mod from "ventojs/plugins/mod.js"; // Deno: "vento/plugins/mod.ts"
 env.use(mod());
 ```
 
@@ -117,5 +119,5 @@ them always printed them literally. Rewrite as `{{ if }}…{{ /if }}` style.
 2. Grep templates for `{%` — none are valid; convert to `{{ }}` logic tags.
 3. Re-run custom plugins against the new tag/compileTokens signatures.
 4. Render every template once in CI (compile errors surface only on render);
-   format failures with `printError(error)` from `core/errors.ts`.
+   format failures with `printError(error)` from `core/errors.js`.
 5. Clear caches after deploys during rollout: `env.cache.clear()`.
